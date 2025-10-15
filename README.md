@@ -667,3 +667,33 @@ For more details on the licensing of specific components, please refer to the LI
         ↑ Back to Top ↑
     </a>
 </p>
+
+## MCP Server Adapter
+
+A new [Model Context Protocol](https://modelcontextprotocol.io/) adapter lives in [`apps/mcp-server`](apps/mcp-server). It exposes Firecrawl crawl, scrape, and search functionality as MCP tools and ships with a ready-to-use Dockerfile.
+
+**Quick start:**
+
+1. Copy the example environment file and configure it:
+   ```bash
+   cp apps/mcp-server/.env.example apps/mcp-server/.env
+   ```
+2. Install dependencies and start the server:
+   ```bash
+   cd apps/mcp-server
+   npm install
+   npm run build
+   npm start
+   ```
+3. Load the discovery manifest from `http://localhost:8080/.well-known/mcp.json`.
+
+To containerize, run `scripts/build-mcp-server.sh` (uses `.env` variables such as `DOCKER_USERNAME`, `MCP_SERVER_IMAGE`, `MCP_SERVER_TAG`). Use `scripts/push-mcp-server.sh` to publish to Docker Hub.
+
+> Tip: Set `FIRECRAWL_FREE_MODE=true` when running against a self-hosted Firecrawl deployment to keep the integration free of SaaS usage charges.
+
+For automation scripts you can start from [.env.mcp.example](.env.mcp.example):
+
+```bash
+cp .env.mcp.example .env
+```
+

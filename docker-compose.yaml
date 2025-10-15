@@ -84,6 +84,23 @@ services:
       - api
     command: [ "pnpm", "run", "workers" ]
 
+  mcp-server:
+    build:
+      context: .
+      dockerfile: apps/mcp-server/Dockerfile
+    environment:
+      MCP_SERVER_PORT: ${MCP_SERVER_PORT:-8080}
+      MCP_SERVER_BASE_PATH: ${MCP_SERVER_BASE_PATH:-/mcp}
+      FIRECRAWL_API_BASE_URL: ${FIRECRAWL_API_BASE_URL:-http://api:3002}
+      FIRECRAWL_API_KEY: ${FIRECRAWL_API_KEY:-}
+      FIRECRAWL_FREE_MODE: ${FIRECRAWL_FREE_MODE:-true}
+    depends_on:
+      - api
+    ports:
+      - "${MCP_SERVER_PORT:-8080}:${MCP_SERVER_PORT:-8080}"
+    networks:
+      - backend
+
   redis:
     # NOTE: If you want to use Valkey (open source) instead of Redis (source available),
     # uncomment the Valkey statement and comment out the Redis statement.
