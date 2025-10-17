@@ -520,7 +520,8 @@ const server = app.listen(port, () => {
   if (firecrawlApiKey) {
     console.log("Using API key authentication for Firecrawl API.");
   } else if (firecrawlFreeMode) {
-    console.log("Running in free mode without an upstream API key. Ensure the Firecrawl API is reachable without authentication.");
+    console.log("Running in free mode without an upstream API key.");
+    console.log("Ensure the Firecrawl API is reachable without authentication.");
   } else {
     console.log("No API key detected; requests may fail if the upstream Firecrawl API requires authentication.");
   }
