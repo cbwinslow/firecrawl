@@ -205,3 +205,8 @@ By addressing these common issues, you can ensure a smoother setup and operation
 ## Install Firecrawl on a Kubernetes Cluster (Simple Version)
 
 Read the [examples/kubernetes/cluster-install/README.md](https://github.com/mendableai/firecrawl/blob/main/examples/kubernetes/cluster-install/README.md) for instructions on how to install Firecrawl on a Kubernetes Cluster.
+
+### MCP Server (Optional)
+
+If you want to expose Firecrawl through the Model Context Protocol, enable the `mcp-server` service in `docker-compose.yaml`. Configure the environment variables in `apps/mcp-server/.env` (see `.env.example`) and ensure `FIRECRAWL_API_BASE_URL` points at the API service (defaults to `http://api:3002`). The server publishes discovery metadata at `/.well-known/mcp.json` and tool endpoints at `${MCP_SERVER_BASE_PATH}/rpc`.
+
